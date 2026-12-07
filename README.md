@@ -9,6 +9,12 @@ Source of truth versionado para la migración del ecosistema `super-turing-openc
 
 **No reemplaza a OpenCode.** El deploy en `~/.config/opencode/` sigue intacto y funcionando; este repo solo agrega la capa equivalente del lado Claude Code, de forma aditiva.
 
+`investigacion-web` y `mentoria-tecnica-opencode` viven en Core
+(`~/.local/src/opencode-stack`, o `OPENCODE_CORE_DIR` para el sincronizador).
+El sync legacy conserva un enlace directo a Core si ya existe y no reescribe
+su destino. No usar ese sync para adoptar el resto del catálogo portable:
+el adaptador de uso tiene una operación separada que sólo toca skills.
+
 ## Guía residente y operación actual
 
 `base/CLAUDE.md` se despliega en `~/.claude/CLAUDE.md`. Contiene el rol base,

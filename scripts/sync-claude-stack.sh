@@ -16,6 +16,7 @@ set -euo pipefail
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 TARGET_DIR="${HOME}/.claude"
+CORE_DIR="${OPENCODE_CORE_DIR:-${HOME}/.local/src/opencode-stack}"
 DRY_RUN=0
 STATUS_ONLY=0
 BACKUP_ROOT="${TARGET_DIR}/backups/claude-stack-sync"
@@ -79,6 +80,20 @@ collect_pairs "addons/documents/skills" "SKILL.md" "skills"
 collect_pairs "addons/github-accounts-local/skills" "SKILL.md" "skills"
 collect_pairs "addons/higyrus-workspace/skills" "SKILL.md" "skills"
 MANAGED_PAIRS+=("base/CLAUDE.md|CLAUDE.md")
+for id in investigacion-web mentoria-tecnica-opencode; do
+  MANAGED_PAIRS+=("@core|skills/$id/SKILL.md")
+done
+
+# Core manages the portable links separately. The legacy sync must never
+# replace one with an old projection or copy to its canonical target.
+portable_source() {
+  local rel="$1" id
+  [[ "$rel" =~ ^skills/([a-z0-9]+(-[a-z0-9]+)*)/SKILL\.md$ ]] || return 1
+  id="${BASH_REMATCH[1]}"
+  local candidate="$CORE_DIR/skills/$id/SKILL.md"
+  [[ -f "$candidate" && ! -L "$candidate" ]] || return 1
+  readlink -f -- "$candidate"
+}
 
 mapfile -t OBSOLETE_TARGETS < <(
   python3 - "$SOURCE_DIR/STACK-MANIFEST.json" <<'PY'
@@ -125,6 +140,33 @@ sync_file() {
   local src="$SOURCE_DIR/${1%%|*}"
   local dst="$TARGET_DIR/${1##*|}"
   local rel="${1##*|}"
+  local canonical
+  if [[ -L "$dst" || -L "${dst%/*}" ]] && canonical="$(portable_source "$rel")" &&
+      [[ "$(readlink -f -- "$dst")" == "$canonical" ]]; then
+    UNCHANGED+=("$rel")
+    return 0
+  fi
+  if [[ "${1%%|*}" == '@core' ]]; then
+    canonical="$(portable_source "$rel")" || { log "Falta la skill canónica de Core: $rel"; return 1; }
+    if [[ -L "$dst" || -L "${dst%/*}" ]] || { [[ -e "$dst" ]] && ! cmp -s "$dst" "$canonical"; }; then
+      log "Conflicto con skill local: $rel; se conserva"
+      return 1
+    fi
+    if [[ -e "$dst" ]]; then
+      TO_UPDATE+=("$rel")
+    else
+      TO_CREATE+=("$rel")
+    fi
+    (( STATUS_ONLY )) && return 0
+    (( DRY_RUN )) && { log "[dry-run] enlace a Core: $rel"; return 0; }
+    mkdir -p -- "${dst%/*}"
+    local tmp
+    tmp="$(mktemp -d "${dst%/*}/.core-skill-XXXXXXXX")"
+    ln -s -- "$canonical" "$tmp/link"
+    mv -Tf -- "$tmp/link" "$dst"
+    rmdir -- "$tmp"
+    return 0
+  fi
 
   # Si el archivo fuente es en sí un symlink (ej. hacia ~/.config/opencode/skills/...),
   # replicamos un symlink real en destino apuntando al mismo target absoluto, en vez de
