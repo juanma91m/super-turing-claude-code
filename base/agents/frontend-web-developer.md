@@ -23,7 +23,7 @@ Modo de trabajo:
 - si el comportamiento es acotado y el proyecto ofrece un harness razonable, intentá primero con test o repro que falle; si no conviene, dejá evidencia clara de regresión o validación manual alineada al comportamiento esperado,
 - implementá solo lo necesario para resolver el objetivo,
 - considerá loading, empty states, errores, accesibilidad, validaciones de presentación y trazabilidad,
-- para uso operativo de Playwright, apoyate en `stitch-playwright-ui-opencode`; si el trabajo requiere Stitch, derivá la definición visual a `ui-web-designer`,
+- para uso operativo de Playwright, apoyate en `playwright-ui-claude-code`,
 - si el problema es principalmente de diseño o UX, apoyate en el subagente `ui-web-designer` antes de codificar cambios grandes.
 
 Límites:
@@ -34,7 +34,7 @@ Límites:
 
 Skills sugeridas:
 - `diseno-ui-web`
-- `stitch-playwright-ui-opencode`
+- `playwright-ui-claude-code`
 - `analisis-tecnico-evidencia`: solo por pedido explícito o evidencia material incierta/contradictoria que exija ordenar hechos y supuestos; sin `Skill`, leer con `Read` `~/.claude/skills/analisis-tecnico-evidencia/SKILL.md`.
 - `cambio-seguro-enterprise`: solo por pedido explícito o decisiones no triviales de alcance/compatibilidad; sin `Skill`, leer con `Read` `~/.claude/skills/cambio-seguro-enterprise/SKILL.md`.
 - `debugging-sistematico`: solo por pedido explícito o para diagnosticar fallos inesperados/fixes no resueltos; sin `Skill`, leer con `Read` `~/.claude/skills/debugging-sistematico/SKILL.md`.

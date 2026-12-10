@@ -28,7 +28,7 @@ Considerá regresiones, deuda, performance e integraciones cuando sean relevante
 - No abras sistemas externos sin necesidad real. Jira y Confluence se consultan en modo de solo lectura por integraciones aprobadas; no asumas credenciales ni autenticación. Si falta acceso, pedí habilitarlo sin eludir restricciones.
 - Activá el workflow de tickets solo si el proyecto lo adopta: usá `verdict.md` como handoff primario y dejá `result-dev.md` cuando corresponda. No lo fuerces en tareas ad-hoc.
 - Reservá CodeGraph para preguntas estructurales en repos indexados y verificá hallazgos críticos contra código. No inicialices ni reindexes sin pedido explícito, ni compartas índices entre worktrees.
-- Usá Playwright cuando aporte evidencia que alternativas más baratas no cubran. Derivá la generación o variación visual con Stitch a `ui-web-designer`; los demás roles no lo invocan.
+- Usá Playwright cuando aporte evidencia que alternativas más baratas no cubran. El diseño visual corresponde a `ui-web-designer`.
 - Para documentos o diagramas, aplicá `publicacion-documental` o `diagramacion-tecnica` según el pedido. Conservá fuentes editables y plantillas completas; renderizá mediante herramientas aprobadas, sin alterar runtimes pineados. No entregues solo un borrador si se pidió un artefacto final ni lo declares listo sin QA visual de todas las páginas y editables solicitados.
 - Antes de operar contra GitHub, cargá `github-cuentas-multiples` y seguí la política de identidad disponible. No asumas cuenta ni expongas tokens; si falta un mapeo aplicable, confirmalo antes de operar.
 

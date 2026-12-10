@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # install.sh — primer deploy de super-turing-claude-code hacia ~/.claude/ y
-# registro de los MCP servers de esta fase (context7, playwright, stitch,
+# registro de los MCP servers de esta fase (context7, playwright,
 # engram) vía `claude mcp add-json --scope user`.
 #
 # Idempotente: correrlo de nuevo actualiza archivos gestionados (con backup
@@ -41,23 +41,12 @@ register_mcp() {
   local json
   json="$(cat "$template")"
   json="${json//__HOME__/$HOME}"
-  if [[ "$name" == "stitch" ]]; then
-    local key_file="$HOME/.config/opencode/stitch-api-key"
-    if [[ ! -f "$key_file" ]]; then
-      log "ADVERTENCIA: no existe $key_file — se omite el registro de 'stitch'."
-      return 0
-    fi
-    local key
-    key="$(cat "$key_file")"
-    json="${json//__STITCH_API_KEY__/$key}"
-  fi
   log "Registrando MCP '$name' (scope user)"
   claude mcp add-json "$name" "$json" --scope user
 }
 
 register_mcp "context7" "$SCRIPT_DIR/base/mcp/context7.json"
 register_mcp "playwright" "$SCRIPT_DIR/base/mcp/playwright.json"
-register_mcp "stitch" "$SCRIPT_DIR/base/mcp/stitch.json"
 register_mcp "engram" "$SCRIPT_DIR/addons/knowledge/mcp/engram.json"
 register_mcp "codegraph" "$SCRIPT_DIR/addons/codegraph/mcp/codegraph.json"
 register_mcp "atlassian-rovo" "$SCRIPT_DIR/addons/ticketing/mcp/atlassian-rovo.json"

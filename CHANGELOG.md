@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Se retira el registro de Stitch y su configuración del instalador. Los roles UI conservan Playwright y el sincronizador limpia la skill combinada obsoleta.
+
 - Punto 6, complemento compartido: la secuencia de dev-test incorpora evidencia vigente, checks faltantes y revalidación de cambios invalidantes, equivalente al Core. Sin cambiar header, tools, memoria, hooks ni entradas de skills ya aprobadas; sin despliegue.
 
 - Punto 6, etapa E: ocho referencias SDD/TDD/BDD condicionadas con Read existente, sin modificar headers, otras entradas A–D ni binding/manifest. Se preservan metodología pragmática y workflows locales; sin despliegue ni cambios de settings/hooks.

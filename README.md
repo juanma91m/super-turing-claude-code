@@ -109,7 +109,7 @@ se conserva y el candidato se valida en staging hasta la promoción conjunta.
 | Jira/Confluence | Integraciones aprobadas de lectura; denegaciones de escritura del snippet, helpers y OAuth no cambian por editar CLAUDE.md |
 | Tickets | `addons/ticketing/commands/`; `verdict.md` antes de implementar y `result-dev.md` según workflow local; escrituras del helper sandboxeadas a `tmp/<ticket>/`, nunca Jira |
 | Documentos | `addons/documents/commands/` y skills `publicacion-documental`/`diagramacion-tecnica`; fuente y plantillas completas, wrappers, QA del PDF y editables |
-| UI | Rol `ui-web-designer`, skills UI y MCPs; Stitch es exclusividad operativa por instrucciones, no aislamiento técnico equivalente al gating OpenCode |
+| UI | Rol `ui-web-designer` y Playwright para inspección de UI |
 | GitHub | Skill machine-local `github-cuentas-multiples`; no copiar cuentas, owners ni aliases a la guía portable |
 | Dominio/stack de producto | `CLAUDE.md` y skills locales del proyecto; el resumen histórico del rollout no sustituye esas instrucciones |
 
@@ -146,7 +146,11 @@ Incluye:
 - Hook `PreToolUse` `env-guard` (bloqueo de `.env*`) + `sensitive-reference-guard` (ask forzado en `.ssh`, `.gnupg`, credenciales AWS/gh, claves privadas, `/etc/shadow`/`sudoers`).
 - Perfil de permisos `permission-autopilot` en `~/.claude/settings.json` (`permissions.allow`/`ask`), puerto 1:1 de la lista de patrones bash riesgosos del plugin original.
 - Hook `UserPromptSubmit` `engram-memory-hints` (nudge a guardar en Engram cuando el usuario dice "remember"/"don't forget"/etc.).
-- Registro MCP manual de `context7`, `playwright`, `stitch` y `engram` (mismo binario/DB/tools que ya usa `super-turing-opencode-knowledge`, sin plugin oficial — por elección explícita, para que funcione tal cual funciona en OpenCode).
+- Registro MCP manual de `context7`, `playwright` y `engram` (Engram reutiliza el binario y la DB de `super-turing-opencode-knowledge`).
+
+En una instalación anterior que aún tenga el registro de usuario de Stitch,
+retirarlo con `claude mcp remove stitch --scope user`. No hace falta tocar
+Playwright ni volver a correr el instalador.
 
 **Fase 2 (CodeGraph)** agrega: MCP `codegraph` (tool `mcp__codegraph__explore`, mismo aislamiento de superficie que en OpenCode), skill `codegraph-analisis-estructural`, comandos `/codegraph-init`, `/codegraph-status`, `/codegraph-sync`, `/codegraph-reindex`, y acceso a `codegraph_explore` para `planner`/`reviewer`/`code-inspector`/`code-reviewer`. Reusa los índices `.codegraph/` ya generados por proyecto (no depende del agente que los consulta).
 

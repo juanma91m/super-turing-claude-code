@@ -34,7 +34,7 @@
       "performance-cache-concurrencia",
       "revision-por-etapas",
       "sdd-tdd-bdd-pragmatico",
-      "stitch-playwright-ui-opencode",
+      "playwright-ui-claude-code",
       "verificacion-antes-de-cerrar",
       "code-review-branch-to-branch"
     ],
@@ -49,8 +49,7 @@
     "base/CLAUDE.md": true,
     "base/mcp": [
       "context7.json",
-      "playwright.json",
-      "stitch.json"
+      "playwright.json"
     ],
     "addons/knowledge/agents": [
       "knowledge-curator.md",
@@ -116,7 +115,8 @@
     ]
   },
   "obsoleteTargets": [
-    "skills/implementacion-frontend-web"
+    "skills/implementacion-frontend-web",
+    "skills/stitch-playwright-ui-opencode"
   ],
   "notDeployed": {
     "reason": "Archivos machine-local o generados; nunca se copian ni se versionan tal cual.",
